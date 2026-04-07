@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paste: {{ paste_id }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container view-page">
+        <header>
+            <h1>Paste ID: {{ paste_id }}</h1>
+            <a href="/" class="back-link">← На главную</a>
+        </header>
+
+        <main>
+            <pre class="paste-content">{{ content }}</pre>
+        </main>
+    </div>
+</body>
+</html>

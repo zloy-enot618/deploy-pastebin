@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Pastebin</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Oleg's pastebin</h1>
+            <p>Made by <a href="https://vk.com/idstandoff185801691" style="color: white">Oleg</a></p>
+        </header>
+
+        <main>
+            <form method="post" class="paste-form">
+                <textarea
+                    name="content"
+                    rows="15"
+                    cols="80"
+                    placeholder="Вставьте ваш текст здесь..."
+                    required
+                ></textarea>
+                <button type="submit" class="submit-btn">Сохранить</button>
+            </form>
+
+            {% if paste_url %}
+                <div class="result">
+                    <h3>Ваша ссылка готова!</h3>
+                    <div class="url-box">
+                        <a href="{{ paste_url }}" class="url-link" target="_blank">{{ paste_url }}</a>
+                    </div>
+                    <button onclick="copyToClipboard()" class="copy-btn">Копировать ссылку</button>
+                </div>
+            {% endif %}
+        </main>
+    </div>
+
+    <script>
+        function copyToClipboard() {
+            const url = document.querySelector('.url-link').href;
+            navigator.clipboard.writeText(url).then(() => {
+                alert('Ссылка скопирована в буфер обмена!');
+            });
+        }
+    </script>
+</body>
+</html>
